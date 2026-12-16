@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Find Your Oahu Match | Hawaii LUX Homes</title>
+<title>60-Second Home Match Quiz | Peter Vanosdall</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -322,6 +322,18 @@
     background: var(--color-accent);
     border-color: var(--color-accent);
   }
+  .type-checkbox.round { border-radius: 50%; }
+  .type-icon.land { width: 46px; height: 46px; }
+  .type-icon.land svg { width: 30px; height: 30px; }
+  .type-term {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-accent-dark);
+  }
 
   /* ---------- Must-have groups ---------- */
   .musthave-group {
@@ -552,31 +564,34 @@
     font-family: 'Fraunces', serif;
   }
 
-  /* ---------- Expandable info ---------- */
-  .info-toggle {
+  /* ---------- Good-to-know card (ownership page) ---------- */
+  .goodtoknow {
     display: flex;
-    align-items: center;
-    gap: 6px;
-    background: none;
-    border: none;
-    color: var(--color-primary);
-    font-size: 13.5px;
-    font-weight: 600;
-    cursor: pointer;
-    padding: 10px 0 0;
-  }
-  .info-panel {
-    display: none;
-    margin-top: 10px;
-    padding: 14px 15px;
-    background: var(--color-primary-pale);
-    border-radius: var(--radius-control);
-    font-size: 13.5px;
-    line-height: 1.6;
+    gap: 11px;
+    margin-top: 14px;
+    padding: 13px 14px;
+    background: var(--color-sage-pale);
+    border-left: 3px solid var(--color-sage);
+    border-radius: 0 var(--radius-control) var(--radius-control) 0;
+    font-size: 13px;
+    line-height: 1.55;
     color: var(--color-ink);
   }
-  .info-panel.show { display: block; }
-  .info-panel strong { color: var(--color-primary); }
+  .goodtoknow-icon {
+    flex-shrink: 0;
+    width: 20px; height: 20px;
+    color: var(--color-sage);
+    margin-top: 1px;
+  }
+  .goodtoknow-icon svg { width: 100%; height: 100%; }
+  .goodtoknow-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-ink-soft);
+    margin-bottom: 3px;
+  }
 
   /* ---------- Inputs ---------- */
   .field { margin-bottom: 14px; }
@@ -685,16 +700,70 @@
     padding: 4px;
   }
 
-  /* ---------- Welcome screen ---------- */
-  .welcome-header-band {
-    margin: -28px -22px 20px -22px;
-    padding: 16px 22px;
+  /* ---------- Welcome screen (profile card, matches the website) ---------- */
+  .welcome-band {
+    margin: -28px -22px 0 -22px;
+    height: 104px;
     background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
     border-radius: var(--radius-card) var(--radius-card) 0 0;
-    display: flex;
-    align-items: center;
   }
-  .welcome-logo { height: 36px; width: auto; display: block; }
+  .welcome-profile {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    margin-top: -54px;
+  }
+  .welcome-profile-photo {
+    width: 104px; height: 104px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--color-surface);
+    box-shadow: 0 0 0 6px rgba(134,172,187,0.28), 0 8px 20px rgba(0,0,0,0.18);
+    display: block;
+  }
+  .welcome-profile-name {
+    margin: 12px 0 0;
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+  .welcome-profile-line {
+    margin: 7px 0 0;
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+    gap: 6px 10px;
+    font-size: 13px;
+    color: var(--color-ink-soft);
+  }
+  .welcome-profile-line.team { margin-top: 6px; font-size: 12.5px; font-weight: 600; color: var(--color-primary); }
+  .welcome-profile-line .sep { width: 1px; height: 13px; background: #C7CCCD; }
+  .exp-logo-dark { height: 14px; width: auto; display: block; filter: brightness(0); opacity: 0.72; }
+  .exp-text-dark { font-weight: 700; color: var(--color-primary); }
+  .welcome-tagline {
+    margin: 14px auto 0;
+    max-width: 290px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+    text-align: center;
+  }
+  .welcome-divider { height: 1px; background: var(--color-line); margin: 20px 0; }
+  .step-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .welcome-steps { gap: 11px; margin-bottom: 20px; }
+  .welcome-steps li { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--color-ink); }
+  .step-dot {
+    width: 30px; height: 30px; flex-shrink: 0;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-primary);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    color: var(--color-primary);
+  }
+  .step-dot.filled { background: var(--color-primary); color: var(--color-surface); }
+  .step-dot svg { width: 16px; height: 16px; }
+  .welcome-micro { margin: 9px 0 0; text-align: center; font-size: 12.5px; color: var(--color-ink-soft); }
   .welcome-bizcard {
     border: 1.5px solid var(--color-primary);
     border-radius: var(--radius-control);
@@ -729,32 +798,53 @@
     display: block;
     flex-shrink: 0;
   }
-  .welcome-tagline {
-    font-size: 13px;
-    color: var(--color-ink-soft);
-    line-height: 1.5;
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px solid var(--color-line);
-    text-align: center;
-    font-style: italic;
-  }
-  .welcome-title { font-size: 25px; margin-bottom: 12px; }
-  .welcome-body { font-size: 15px; line-height: 1.6; color: var(--color-ink-soft); margin-bottom: 18px; }
+  .welcome-title { font-size: 25px; margin-bottom: 8px; }
+  .welcome-body { font-size: 15px; line-height: 1.55; color: var(--color-ink-soft); margin-bottom: 18px; }
   .site-footer {
     text-align: center;
-    font-size: 12px;
+    font-size: 11.5px;
+    line-height: 1.7;
     color: var(--color-ink-soft);
-    padding: 16px 16px 0;
+    padding: 18px 16px 0;
   }
-  .welcome-badges { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
-  .welcome-badge {
-    font-size: 12px; font-weight: 600;
-    background: var(--color-primary-pale);
-    color: var(--color-primary);
-    padding: 6px 12px;
-    border-radius: 999px;
+  .foot-links { display: flex; justify-content: center; gap: 18px; margin-bottom: 6px; font-size: 13px; }
+  .foot-links a { color: var(--color-primary); font-weight: 600; text-decoration: none; }
+  .foot-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Minimal top bar on quiz steps: links home in a new tab so quiz progress isn't lost */
+  .mini-bar { display: none; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .mini-bar.show { display: flex; }
+  .mini-me { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--color-ink); }
+  .mini-me img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1px solid var(--color-line); display: block; }
+  .mini-me span { font-family: 'Fraunces', serif; font-size: 15.5px; }
+  .mini-me:hover span { text-decoration: underline; text-underline-offset: 3px; }
+  .mini-exp { height: 12px; width: auto; display: block; filter: brightness(0); opacity: 0.55; }
+  .mini-exp-text { font-size: 11px; font-weight: 700; color: var(--color-ink-soft); }
+
+  /* Final screen: links back to the website */
+  a.btn { display: block; text-align: center; text-decoration: none; }
+  .thanks-title { font-size: 29px; line-height: 1.1; letter-spacing: -0.015em; margin-bottom: 22px; }
+  .thanks-steps { gap: 14px; margin-bottom: 22px; }
+  .thanks-steps li { display: flex; align-items: flex-start; gap: 12px; }
+  .thanks-step-text { display: flex; flex-direction: column; gap: 2px; padding-top: 5px; }
+  .thanks-step-title { font-size: 14.5px; font-weight: 600; color: var(--color-ink); }
+  .thanks-step-sub { font-size: 13px; line-height: 1.45; color: var(--color-ink-soft); }
+  .thanks-explore-intro { margin: 2px 0 12px; text-align: center; font-size: 14px; line-height: 1.5; color: var(--color-ink-soft); }
+  .thanks-links { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 14px; }
+  .thanks-links a { font-size: 13.5px; font-weight: 600; color: var(--color-primary); text-decoration: none; }
+  .thanks-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- Consent checkbox (contact step) ---------- */
+  .consent-row {
+    display: flex; align-items: flex-start; gap: 10px;
+    margin: 4px 0 6px;
+    font-size: 12.5px; line-height: 1.5; color: var(--color-ink-soft);
+    cursor: pointer;
   }
+  .consent-row input { width: 20px; height: 20px; flex-shrink: 0; margin: 1px 0 0; accent-color: var(--color-primary); cursor: pointer; }
+  .consent-row a { color: var(--color-primary); font-weight: 600; }
+  .bizcard-link { color: var(--color-primary); text-decoration: none; }
+  .bizcard-link:hover { text-decoration: underline; }
 
   /* ---------- Summary ---------- */
   .summary-section { margin-bottom: 16px; }
@@ -798,6 +888,7 @@
 <body>
 
 <div class="app-shell">
+  <div class="mini-bar" id="miniBar"></div>
   <div class="tide-wrap" id="tideWrap">
     <div class="tide-track"><div class="tide-fill" id="tideFill"></div></div>
     <div class="tide-label" id="tideLabel">Step 1 of 10</div>
@@ -814,9 +905,19 @@ const CONFIG = {
   agentPhoto: "images/peter-headshot.jpg",
   agentLicense: "RS-88081",
   agentTagline: "Local expertise and hands-on experience for Oahu buyers and sellers",
-  teamLogo: "images/hawaii-lux-logo-white.png",
   teamName: "Hawaii LUX Homes",
   brokerage: "eXp Realty",
+  brokerageLicense: "RB-21841",
+  /* eXp logo is loaded from the website, so both sites always show the same file */
+  expLogo: "https://petervanosdall.netlify.app/assets/exp-realty-white.svg",
+  /* Links back to the website */
+  siteUrl: "https://petervanosdall.netlify.app/",
+  sellUrl: "https://petervanosdall.netlify.app/sell/",
+  newsletterUrl: "https://petervanosdall.netlify.app/newsletter/",
+  privacyUrl: "https://petervanosdall.netlify.app/privacy/",
+  articlesUrl: "https://petertherealtor.substack.com/",
+  instagramUrl: "https://www.instagram.com/petervanosdall/",
+  instagramHandle: "@petervanosdall",
   agentPhone: "(808) 219-7918",
   agentEmail: "peter@hawaiiluxhomes.com",
   /* Paste your deployed Google Apps Script Web App URL here (see README.md) */
@@ -844,7 +945,8 @@ const state = {
   name: "",
   email: "",
   phone: "",
-  emailMeCopy: false
+  emailMeCopy: false,
+  consent: false
 };
 
 const STEPS = ["welcome","move","timeline","vibe","region","proptype","musthaves","beds","budget","leasehold","contact","summary","thanks"];
@@ -980,6 +1082,7 @@ function toggleInArray(arr, val) {
 /* ============ RENDER DISPATCH ============ */
 function render() {
   updateTide();
+  updateMiniBar();
   const stepId = STEPS[stepIndex];
   const renderers = {
     welcome: renderWelcome, move: renderMove, timeline: renderTimeline,
@@ -995,35 +1098,33 @@ function render() {
 function renderWelcome() {
   const headline = isLeaseholdReengagement
     ? "Let's see what else is out there"
-    : "Let's find your Oahu match";
+    : "Let's find your Home in Hawaii";
   const body = isLeaseholdReengagement
-    ? `Your search may have started with a leasehold property, but there's more than one way to get into a home here. This quick matching quiz gathers what you're really looking for, budget, must-haves, target neighborhoods, so I can send you personalized options that fit, fee simple or otherwise.`
-    : `This is a quick matching quiz, not a form. Answer a few questions about your budget, must-haves, and target neighborhoods, and I'll use it to send you real, personalized property options instead of a generic listings blast.`;
+    ? `Your search may have started with a leasehold home, but there's more than one way in. Answer 10 quick questions and I'll hand-pick options that fit, fee simple or otherwise.`
+    : `Answer 10 quick questions and I'll hand-pick homes that fit your budget, neighborhoods and must-haves.`;
 
   setCard(`
-    <div class="welcome-header-band">
-      <img class="welcome-logo" src="${CONFIG.teamLogo}" alt="${CONFIG.teamName}">
+    <div class="welcome-band" aria-hidden="true"></div>
+    <div class="welcome-profile">
+      <img class="welcome-profile-photo" src="${CONFIG.agentPhoto}" alt="${CONFIG.agentName}, Realtor">
+      <h2 class="welcome-profile-name">${CONFIG.agentName}</h2>
+      <p class="welcome-profile-line"><span>Realtor&reg;</span><span class="sep" aria-hidden="true"></span><span>Kailua, Oahu</span></p>
+      <p class="welcome-profile-line team"><span>${CONFIG.teamName}</span><span class="sep" aria-hidden="true"></span>${expLogoHtml('exp-logo-dark', 'exp-text-dark')}</p>
+      <p class="welcome-tagline">${CONFIG.agentTagline}</p>
     </div>
-    <div class="welcome-bizcard">
-      <div class="welcome-profile-row">
-        <div class="welcome-profile-text">
-          <div class="welcome-name">${CONFIG.agentName}</div>
-          <div class="welcome-credentials">License ${CONFIG.agentLicense}</div>
-          <div class="welcome-credentials">Brokered by ${CONFIG.brokerage}</div>
-        </div>
-        <img class="welcome-avatar-photo" src="${CONFIG.agentPhoto}" alt="${CONFIG.agentName}">
-      </div>
-      <div class="welcome-tagline">${CONFIG.agentTagline}</div>
-    </div>
+    <div class="welcome-divider"></div>
+    <div class="eyebrow">60-second home match quiz</div>
     <h1 class="welcome-title">${headline}</h1>
     <p class="welcome-body">${body}</p>
-    <div class="welcome-badges">
-      <span class="welcome-badge">Takes about 60 seconds</span>
-      <span class="welcome-badge">No account needed</span>
-    </div>
-    <div class="nav-row">
+    <ol class="step-list welcome-steps">
+      <li><span class="step-dot" aria-hidden="true">1</span><span>Take this short quiz</span></li>
+      <li><span class="step-dot" aria-hidden="true">2</span><span>I hand-pick homes that fit</span></li>
+      <li><span class="step-dot filled" aria-hidden="true">3</span><span>Your matches land in your inbox</span></li>
+    </ol>
+    <div class="nav-row" style="margin-top: 0">
       <button class="btn btn-primary btn-wide" onclick="goNext()">Start the quiz</button>
     </div>
+    <p class="welcome-micro">About 60 seconds &middot; No account needed</p>
   `);
 }
 
@@ -1250,8 +1351,8 @@ function renderBudget() {
 
   setCard(`
     <div class="eyebrow">Budget</div>
-    <h2 class="question-title">What's your realistic ceiling?</h2>
-    <p class="question-sub">I'll use this to help send you the right matches.</p>
+    <h2 class="question-title">What's the most you'd want to spend on a home?</h2>
+    <p class="question-sub">Think total purchase price, not monthly payment. I'll use this to help send you the right matches.</p>
     ${displayHtml}
     <div class="budget-slider-wrap">
       <input type="range" class="budget-slider ${isUnsure?'dimmed':''}" min="${BUDGET_MIN}" max="${BUDGET_MAX}" step="250000" value="${sliderVal}" oninput="onBudgetSlide(this.value)">
@@ -1275,43 +1376,58 @@ function selectBudgetUnsure() {
 }
 
 /* ---------- Leasehold ---------- */
+/* House-and-land icons: solid ground = you own the land, dashed ground = leased land */
+const ICON_OWN_LAND = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11L12 4L20 11"/><path d="M6 10V18H18V10"/><rect x="10.5" y="13" width="3" height="5"/><rect x="1.5" y="19.3" width="21" height="3.4" rx="1.2" fill="currentColor" stroke="none"/></svg>`;
+const ICON_LEASE_LAND = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11L12 4L20 11"/><path d="M6 10V18H18V10"/><rect x="10.5" y="13" width="3" height="5"/><line x1="2.5" y1="21" x2="21.5" y2="21" stroke-width="3.2" stroke-linecap="butt" stroke-dasharray="3 2.3"/></svg>`;
+const ICON_BOTH_LAND = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11L12 4L20 11"/><path d="M6 10V18H18V10"/><rect x="10.5" y="13" width="3" height="5"/><rect x="1.5" y="19.3" width="10" height="3.4" rx="1.2" fill="currentColor" stroke="none"/><line x1="13.2" y1="21" x2="22.5" y2="21" stroke-width="3.2" stroke-linecap="butt" stroke-dasharray="3 2.3"/></svg>`;
+const ICON_LIGHTBULB = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 00-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0012 3z"/></svg>`;
+
+const LEASEHOLD_OPTIONS = [
+  { id: "fee-simple", title: "Own the home and the land", term: "Fee simple", desc: "The most common setup. No lease rent.", icon: ICON_OWN_LAND },
+  { id: "both", title: "Show me both", term: "Most options", desc: "Include leasehold homes so I can compare.", icon: ICON_BOTH_LAND },
+  { id: "open", title: "Lower price, lease the land", term: "Leasehold", desc: "Lower purchase price, plus monthly lease rent.", icon: ICON_LEASE_LAND }
+];
+const LEASEHOLD_LABELS = {
+  "fee-simple": "Fee simple only (own the land)",
+  "both": "Show me both (fee simple + leasehold)",
+  "open": "Prefers leasehold (lower price)"
+};
+
 function renderLeasehold() {
+  const cards = LEASEHOLD_OPTIONS.map(o => {
+    const selected = state.leasehold === o.id;
+    return `
+    <button class="type-card ${selected?'selected':''}" onclick="selectLeasehold('${o.id}')">
+      <div class="type-icon land">${o.icon}</div>
+      <div class="type-text">
+        <div class="type-title">${o.title}</div>
+        <div class="type-term">${o.term}</div>
+        <div class="type-desc">${o.desc}</div>
+      </div>
+      <div class="type-checkbox round">${selected ? '&#10003;' : ''}</div>
+    </button>`;
+  }).join('');
+
   setCard(`
-    <div class="eyebrow">Ownership type</div>
-    <h2 class="question-title">Fee simple, or open to leasehold?</h2>
-    <p class="question-sub">A quick one that can open up more options than you'd expect.</p>
-    <div class="choice-list">
-      <button class="choice-btn ${state.leasehold==='fee-simple'?'selected':''}" onclick="selectLeasehold('fee-simple')">
-        <div><div>Fee simple only</div><div class="choice-sub">I own the land outright, no lease terms</div></div>
-        <div class="radio-dot"></div>
-      </button>
-      <button class="choice-btn ${state.leasehold==='open'?'selected':''}" onclick="selectLeasehold('open')">
-        <div><div>Open to leasehold</div><div class="choice-sub">Lower purchase price, want to hear the tradeoffs</div></div>
-        <div class="radio-dot"></div>
-      </button>
-      <button class="choice-btn ${state.leasehold==='unsure'?'selected':''}" onclick="selectLeasehold('unsure')">
-        <div><div>Not sure yet</div><div class="choice-sub">Tell me more before I decide</div></div>
-        <div class="radio-dot"></div>
-      </button>
-    </div>
-    <button class="info-toggle" onclick="toggleInfo()">
-      <span id="infoIcon">+</span> What's the difference?
-    </button>
-    <div class="info-panel" id="infoPanel">
-      With <strong>fee simple</strong>, you own the land and the home. With <strong>leasehold</strong>, someone else owns the land and you lease it, paying lease rent on top of your mortgage. The tradeoff: leasehold properties are almost always priced noticeably lower, which can put a location or a size of home within reach that fee simple wouldn't. Lease terms vary a lot property to property, some are quite favorable, so it's usually worth a real conversation before ruling it out.
+    <div class="eyebrow">Ownership</div>
+    <h2 class="question-title">Own the land, or lease it?</h2>
+    <p class="question-sub">On Oahu, some homes are sold with the land and some lease it instead, often at a lower price.</p>
+    <div class="type-card-list">${cards}</div>
+    <div class="goodtoknow">
+      <div class="goodtoknow-icon">${ICON_LIGHTBULB}</div>
+      <div class="goodtoknow-text">
+        <div class="goodtoknow-title">Good to know</div>
+        Leasehold homes are often priced well below similar fee simple homes, and some have 25+ years left on the lease. They can be a smart fit if you're not planning to stay forever. I'll walk you through the lease terms before you decide.
+      </div>
     </div>
     ${navRow(state.leasehold !== null)}
   `);
 }
 function selectLeasehold(id) { state.leasehold = id; render(); }
-function toggleInfo() {
-  const panel = document.getElementById('infoPanel');
-  const icon = document.getElementById('infoIcon');
-  panel.classList.toggle('show');
-  icon.textContent = panel.classList.contains('show') ? '−' : '+';
-}
 
 /* ---------- Contact ---------- */
+/* Same consent wording as the website's Sell and Contact forms. Bump CONSENT_VERSION if the wording changes. */
+const CONSENT_VERSION = "2026-12";
 function renderContact() {
   setCard(`
     <div class="eyebrow">Almost there</div>
@@ -1329,7 +1445,12 @@ function renderContact() {
       <label for="fPhone">Phone <span style="font-weight:400;text-transform:none;letter-spacing:0;">(optional)</span></label>
       <input type="tel" id="fPhone" value="${state.phone}" placeholder="(808) 000-0000" oninput="state.phone=this.value;">
     </div>
+    <label class="consent-row" for="fConsent">
+      <input type="checkbox" id="fConsent" ${state.consent ? 'checked' : ''} onchange="state.consent=this.checked; document.getElementById('consentError').classList.remove('show');">
+      <span>I agree that ${CONFIG.agentName} of ${CONFIG.teamName}, ${CONFIG.brokerage}, may contact me by phone, text, or email about my inquiry. Message and data rates may apply. Reply STOP to opt out anytime. <a href="${CONFIG.privacyUrl}" target="_blank" rel="noopener">Privacy policy</a></span>
+    </label>
     <div class="error-text" id="contactError">Add your name and a valid email so I can send your matches.</div>
+    <div class="error-text" id="consentError">Please check the box so I can send you your matches.</div>
     ${navRow(true, 'submitContact')}
   `);
 }
@@ -1337,11 +1458,17 @@ function validateContact() {}
 function submitContact() {
   const err = document.getElementById('contactError');
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email);
+  const consentErr = document.getElementById('consentError');
   if (!state.name.trim() || !emailOk) {
     err.classList.add('show');
     return;
   }
   err.classList.remove('show');
+  if (!state.consent) {
+    consentErr.classList.add('show');
+    return;
+  }
+  consentErr.classList.remove('show');
   goNext();
 }
 
@@ -1350,7 +1477,7 @@ function labelFor(list, id) { const f = list.find(o => o.id === id); return f ? 
 function renderSummary() {
   const vibesText = state.vibes.length ? state.vibes.map(v => labelFor(VIBE_OPTIONS, v)).join(', ') : 'No strong preference';
   const budgetText = budgetSummaryText();
-  const leaseholdText = { 'fee-simple': 'Fee simple only', 'open': 'Open to leasehold', 'unsure': 'Not sure yet' }[state.leasehold];
+  const leaseholdText = LEASEHOLD_LABELS[state.leasehold];
   const moveText = labelFor(MOVE_OPTIONS, state.moveStatus);
   const timelineText = labelFor(TIMELINE_OPTIONS, state.timeline);
 
@@ -1406,8 +1533,9 @@ async function submitAll() {
     mustHaves: state.mustHaves.join(', '),
     minBeds: state.beds, minBaths: state.baths,
     budget: budgetSummaryText(),
-    leasehold: { 'fee-simple': 'Fee simple only', 'open': 'Open to leasehold', 'unsure': 'Not sure yet' }[state.leasehold],
-    emailMeCopy: state.emailMeCopy
+    leasehold: LEASEHOLD_LABELS[state.leasehold],
+    emailMeCopy: state.emailMeCopy,
+    consent: state.consent ? `Yes (wording ${CONSENT_VERSION})` : 'No'
   };
 
   try {
@@ -1430,23 +1558,73 @@ async function submitAll() {
 }
 
 /* ---------- Thanks ---------- */
+const ICON_CHECK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
 function renderThanks() {
+  const first = state.name.trim().split(' ')[0] || 'there';
+  const step1Sub = state.emailMeCopy
+    ? 'A copy of your answers is on its way to your inbox.'
+    : 'Your search profile is saved.';
   setCard(`
-    <div class="thanks-icon">&#10003;</div>
-    <h1 class="welcome-title">You're all set</h1>
-    <p class="welcome-body">Thanks, ${state.name.split(' ')[0] || 'there'}! I've got your search profile and I'll be in touch soon with real matches, not automated listings.${state.emailMeCopy ? ' A copy is headed to your inbox too.' : ''}</p>
-    <p class="welcome-body">In the meantime, feel free to reach out anytime.</p>
+    <div class="eyebrow">You're all set</div>
+    <h1 class="welcome-title thanks-title">Thanks, ${first}! Here's what happens next.</h1>
+    <ol class="step-list thanks-steps">
+      <li>
+        <span class="step-dot filled" aria-hidden="true">${ICON_CHECK}</span>
+        <span class="thanks-step-text"><span class="thanks-step-title">Quiz done</span><span class="thanks-step-sub">${step1Sub}</span></span>
+      </li>
+      <li>
+        <span class="step-dot" aria-hidden="true">2</span>
+        <span class="thanks-step-text"><span class="thanks-step-title">I hand-pick homes that fit</span><span class="thanks-step-sub">I'll look over your answers personally.</span></span>
+      </li>
+      <li>
+        <span class="step-dot" aria-hidden="true">3</span>
+        <span class="thanks-step-text"><span class="thanks-step-title">Your matches land in your inbox</span><span class="thanks-step-sub">Real listings, not an automated blast.</span></span>
+      </li>
+    </ol>
     <div class="welcome-bizcard">
       <div class="welcome-profile-row">
         <div class="welcome-profile-text">
           <div class="welcome-name">${CONFIG.agentName}</div>
-          <div class="welcome-credentials">${CONFIG.agentPhone}</div>
-          <div class="welcome-credentials">${CONFIG.agentEmail}</div>
+          <div class="welcome-credentials"><a class="bizcard-link" href="tel:+1${CONFIG.agentPhone.replace(/[^0-9]/g,'')}">${CONFIG.agentPhone}</a></div>
+          <div class="welcome-credentials"><a class="bizcard-link" href="mailto:${CONFIG.agentEmail}">${CONFIG.agentEmail}</a></div>
         </div>
         <img class="welcome-avatar-photo" src="${CONFIG.agentPhoto}" alt="${CONFIG.agentName}">
       </div>
     </div>
+    <p class="thanks-explore-intro">While you wait, my website has more on buying and moving to Oahu.</p>
+    <a class="btn btn-primary btn-wide" href="${CONFIG.siteUrl}">Explore my website</a>
+    <div class="thanks-links">
+      <a href="${CONFIG.articlesUrl}" target="_blank" rel="noopener">Read my Oahu buying and moving articles</a>
+      <a href="${CONFIG.sellUrl}">Selling too? See what your home's worth</a>
+    </div>
   `);
+}
+
+/* eXp logo with a text fallback if the image can't load */
+function expLogoHtml(imgClass, textClass) {
+  return `<img class="${imgClass}" src="${CONFIG.expLogo}" alt="eXp Realty" onerror="this.outerHTML='<span class=&quot;${textClass}&quot;>eXp Realty</span>'">`;
+}
+
+/* Top bar (quiz steps only) and footer. Links open in a new tab so nobody loses their place mid-quiz. */
+function renderChrome() {
+  const bar = document.getElementById('miniBar');
+  bar.innerHTML = `
+    <a class="mini-me" href="${CONFIG.siteUrl}" target="_blank" rel="noopener" title="Visit my website (opens in a new tab)">
+      <img src="${CONFIG.agentPhoto}" alt="">
+      <span>${CONFIG.agentName}</span>
+    </a>
+    ${expLogoHtml('mini-exp', 'mini-exp-text')}`;
+  const year = new Date().getFullYear();
+  document.getElementById('siteFooter').innerHTML = `
+    <div class="foot-links">
+      <a href="${CONFIG.siteUrl}" target="_blank" rel="noopener">Home</a>
+      <a href="${CONFIG.privacyUrl}" target="_blank" rel="noopener">Privacy</a>
+    </div>
+    <div>&copy; ${year} ${CONFIG.agentName}, Realtor&reg; (S) &middot; ${CONFIG.agentLicense}</div>
+    <div>${CONFIG.teamName} of ${CONFIG.brokerage} &middot; ${CONFIG.brokerageLicense}</div>`;
+}
+function updateMiniBar() {
+  document.getElementById('miniBar').classList.toggle('show', STEPS[stepIndex] !== 'welcome');
 }
 
 /* ---------- Nav helpers ---------- */
@@ -1457,7 +1635,7 @@ function navRow(enabled, submitFn) {
 }
 function backBtn() { return `<button class="btn btn-ghost" onclick="goBack()">&#8592;</button>`; }
 
-document.getElementById('siteFooter').textContent = `${CONFIG.agentName} · ${CONFIG.teamName} Team of ${CONFIG.brokerage}`;
+renderChrome();
 render();
 </script>
 </body>
