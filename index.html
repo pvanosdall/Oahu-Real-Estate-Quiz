@@ -822,17 +822,40 @@
   .mini-exp-text { font-size: 11px; font-weight: 700; color: var(--color-ink-soft); }
 
   /* Final screen: links back to the website */
-  a.btn { display: block; text-align: center; text-decoration: none; }
+  a.btn { display: block; flex: 0 0 auto; text-align: center; text-decoration: none; }
   .thanks-title { font-size: 29px; line-height: 1.1; letter-spacing: -0.015em; margin-bottom: 22px; }
   .thanks-steps { gap: 14px; margin-bottom: 22px; }
   .thanks-steps li { display: flex; align-items: flex-start; gap: 12px; }
   .thanks-step-text { display: flex; flex-direction: column; gap: 2px; padding-top: 5px; }
   .thanks-step-title { font-size: 14.5px; font-weight: 600; color: var(--color-ink); }
   .thanks-step-sub { font-size: 13px; line-height: 1.45; color: var(--color-ink-soft); }
-  .thanks-explore-intro { margin: 2px 0 12px; text-align: center; font-size: 14px; line-height: 1.5; color: var(--color-ink-soft); }
-  .thanks-links { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 14px; }
-  .thanks-links a { font-size: 13.5px; font-weight: 600; color: var(--color-primary); text-decoration: none; }
-  .thanks-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .thanks-explore {
+    background: var(--color-primary-pale);
+    border-radius: var(--radius-control);
+    padding: 18px 16px 6px;
+  }
+  .thanks-explore-title {
+    font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--color-accent-dark);
+    margin-bottom: 4px;
+  }
+  .thanks-explore-intro { margin: 0 0 14px; font-size: 14px; line-height: 1.5; color: var(--color-ink); }
+  .thanks-links { margin-top: 8px; }
+  .thanks-links a {
+    display: flex; align-items: center; gap: 11px;
+    min-height: 48px;
+    padding: 4px 2px;
+    border-top: 1px solid rgba(59,95,107,0.15);
+    font-size: 14px; font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+  .thanks-links a:first-child { border-top: none; }
+  .thanks-links a:hover .tl-text { text-decoration: underline; text-underline-offset: 3px; }
+  .thanks-links .tl-ic { width: 20px; height: 20px; flex-shrink: 0; color: var(--color-primary); }
+  .thanks-links .tl-ic svg, .thanks-links .tl-arrow svg { width: 100%; height: 100%; display: block; }
+  .thanks-links .tl-text { flex: 1; min-width: 0; }
+  .thanks-links .tl-arrow { width: 16px; height: 16px; flex-shrink: 0; color: var(--color-ink-soft); }
 
   /* ---------- Consent checkbox (contact step) ---------- */
   .consent-row {
@@ -1558,9 +1581,13 @@ async function submitAll() {
 }
 
 /* ---------- Thanks ---------- */
+const ICON_TL_BOOK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M4 20.5A2.5 2.5 0 006.5 23H20v-5"/></svg>`;
+const ICON_TL_TAG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>`;
+const ICON_TL_ARROW = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>`;
 const ICON_CHECK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
 function renderThanks() {
-  const first = state.name.trim().split(' ')[0] || 'there';
+  const rawFirst = state.name.trim().split(/\s+/)[0] || 'there';
+  const first = rawFirst.charAt(0).toUpperCase() + rawFirst.slice(1);
   const step1Sub = state.emailMeCopy
     ? 'A copy of your answers is on its way to your inbox.'
     : 'Your search profile is saved.';
@@ -1591,12 +1618,15 @@ function renderThanks() {
         <img class="welcome-avatar-photo" src="${CONFIG.agentPhoto}" alt="${CONFIG.agentName}">
       </div>
     </div>
-    <p class="thanks-explore-intro">While you wait, my website has more on buying and moving to Oahu.</p>
-    <a class="btn btn-primary btn-wide" href="${CONFIG.siteUrl}">Explore my website</a>
-    <div class="thanks-links">
-      <a href="${CONFIG.articlesUrl}" target="_blank" rel="noopener">Read my Oahu buying and moving articles</a>
-      <a href="${CONFIG.sellUrl}">Selling too? See what your home's worth</a>
-    </div>
+    <section class="thanks-explore" aria-label="While you wait">
+      <div class="thanks-explore-title">While you wait</div>
+      <p class="thanks-explore-intro">My website has more on buying, moving to and living on Oahu.</p>
+      <a class="btn btn-primary btn-wide" href="${CONFIG.siteUrl}">Explore my website</a>
+      <div class="thanks-links">
+        <a href="${CONFIG.articlesUrl}" target="_blank" rel="noopener"><span class="tl-ic">${ICON_TL_BOOK}</span><span class="tl-text">Buying and moving articles</span><span class="tl-arrow">${ICON_TL_ARROW}</span></a>
+        <a href="${CONFIG.sellUrl}"><span class="tl-ic">${ICON_TL_TAG}</span><span class="tl-text">What's my home worth?</span><span class="tl-arrow">${ICON_TL_ARROW}</span></a>
+      </div>
+    </section>
   `);
 }
 
